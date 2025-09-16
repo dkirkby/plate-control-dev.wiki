@@ -4,6 +4,7 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 
 ### pecs/fp_setup.py
 
+#### 1.1
 ```diff
 @@ -14,16 +14,11 @@ from DOSlib.util import obs_day
  from DOSlib.join_instance import join_instance
@@ -22,6 +23,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
  # reset Pyro variables
  os.environ['PYRO_NS_HOST'] = ''
  os.environ['PYRO_NS_PORT'] = ''
+```
+#### 1.2
+```diff
 @@ -44,7 +39,8 @@ log_timestamp = pc.filename_timestamp_str()
  log_name = 'FP_setup_' + log_timestamp + '.log'
  log_path = os.path.join(log_dir, log_name)
@@ -32,6 +36,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
  logger_sh.setLevel(logging.INFO)
  logger.info('FP_SETUP: script is starting. The logging is rather verbose, but please try to follow along. A summary of important notes are provided at the end.')
  simple_logger.input2(f'Alert: you are about to run the focalplane setup script to recover positioners or prepare the focalplane. This takes *up to half an hour* to execute. Hit enter to continue. ')
+```
+#### 1.3
+```diff
 @@ -53,9 +49,8 @@ cs = PECS(interactive=False, test_name=f'FP_setup', logger=logger, inputfunc=sim
  cs.ptlm.record_script_usage(script='fp_setup', alarm_id=1801, message='FP_SETUP starting...')
  logger.info(f'FP_SETUP: starting as exposure id {cs.exp.id}')
@@ -44,6 +51,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
  
  #from 1p_calib import onepoint # doesn't work
  import importlib
+```
+#### 1.4
+```diff
 @@ -153,7 +148,7 @@ try:
  
      logger.info('FP_SETUP: running disambiguation loops...')
@@ -53,6 +63,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
      ambig = disambig_obj.disambig()
      logger.info('FP_SETUP: Disambiguation loops complete.')
      if ambig:
+```
+#### 1.5
+```diff
 @@ -205,7 +200,7 @@ except (Exception, KeyboardInterrupt) as e:
      err = e
      logger.error('FP_SETUP crashed! See traceback below:')
@@ -66,6 +79,7 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 
 ### pecs/get_calibrations.py
 
+#### 2.1
 ```diff
 @@ -199,6 +199,15 @@ if online:
      import signal
@@ -85,15 +99,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
          logger.info('found name server')
 ```
 
-### pecs/move_to_ranges.py
-
-```diff
-old mode 100755
-new mode 100644
-```
-
 ### pecs/pecs.py
 
+#### 3.1
 ```diff
 @@ -61,7 +61,7 @@ class PECS:
          self.logger = logger
@@ -104,6 +112,9 @@ new mode 100644
          self.execute_move_timeout = 120.0
  
          pecs_local = ConfigObj(PECS_CONFIG_FILE, unrepr=True, encoding='utf-8')
+```
+#### 3.2
+```diff
 @@ -589,8 +589,8 @@ class PECS:
              self.print(f'FVCCollector.collect returned code: {retcode}')
              if retcode == 'SUCCESS':
@@ -119,6 +130,7 @@ new mode 100644
 
 ### pecs/set_calibrations.py
 
+#### 4.1
 ```diff
 @@ -22,7 +22,7 @@ fit_err_keys = {'FIT_ERROR_STATIC', 'FIT_ERROR_DYNAMIC', 'FIT_ERROR',
                  'NUM_OUTLIERS_EXCLUDED_STATIC', 'NUM_OUTLIERS_EXCLUDED_DYNAMIC'}
@@ -129,6 +141,9 @@ new mode 100644
  float_keys = (valid_keys | fit_err_keys) - boolean_keys
  no_nominal_val = {'DEVICE_CLASSIFIED_NONFUNCTIONAL', 'CLASSIFIED_AS_RETRACTED', 'POS_P', 'POS_T',
                    'KEEPOUT_EXPANSION_THETA_RADIAL', 'KEEPOUT_EXPANSION_PHI_RADIAL',
+```
+#### 4.2
+```diff
 @@ -53,7 +53,6 @@ doc += f' intended to be saved to the online db. {format_info}'
  parser = argparse.ArgumentParser(description=doc)
  parser.add_argument('-i', '--infile', type=str, required=True, help='path to input csv file')
@@ -137,6 +152,9 @@ new mode 100644
  args = parser.parse_args()
  
  # read input data
+```
+#### 4.3
+```diff
 @@ -97,8 +96,6 @@ for key in float_keys & set(table.columns):
      table[key] = [float(x) if x not in truefalse else truefalse[x] for x in table[key]]
  
@@ -146,6 +164,9 @@ new mode 100644
  assert2('POS_ID' in table.columns, 'No POS_ID column found in input table')
  for key in set(table.columns):  # set op provides a copy
      remapped_key = dbkey_for_key(key)
+```
+#### 4.4
+```diff
 @@ -108,8 +105,6 @@ for key in set(table.columns):  # set op provides a copy
          table.rename_column(key, dbkey_for_key(key))
          logger.warning(f'For compatibility with online DB, renamed column {key} to {remapped_key}')
@@ -155,6 +176,9 @@ new mode 100644
  assert2(len(keys) > 0, 'No valid parameter columns found in input table')
  no_commit_key = {key for key in keys if commit_keys[key] not in table.columns}
  assert2(len(no_commit_key) == 0, f'Input table params {no_commit_key} lack {commit_prefix}-prefixed fields. {format_info}')
+```
+#### 4.5
+```diff
 @@ -122,9 +117,9 @@ requested_posids = set()
  for key in keys:
      column = table[key]
@@ -169,15 +193,9 @@ new mode 100644
      def assert_ok(is_valid_array, err_desc):
 ```
 
-### pecs/set_calibrations_example_scale_factors.csv
-
-```diff
-old mode 100755
-new mode 100644
-```
-
 ### petal/petal.py
 
+#### 5.1
 ```diff
 @@ -263,12 +263,13 @@ class Petal(object):
  
@@ -198,6 +216,7 @@ new mode 100644
 
 ### petal/posmovetable.py
 
+#### 6.1
 ```diff
 @@ -310,6 +310,18 @@ class PosMoveTable(object):
              return None
@@ -218,6 +237,9 @@ new mode 100644
      # setters
      def set_move(self, rowidx, axisid, distance):
          """Put or update a move distance into the table.
+```
+#### 6.2
+```diff
 @@ -396,6 +408,26 @@ class PosMoveTable(object):
              if not has_motion and not has_prepause and not has_postpause:
                  del self.rows[i]
@@ -249,6 +271,7 @@ new mode 100644
 
 ### petal/posschedulestage.py
 
+#### 7.1
 ```diff
 @@ -101,6 +101,9 @@ class PosScheduleStage(object):
  #       last_motor_direction is always > 0
@@ -260,6 +283,9 @@ new mode 100644
          if table.has_phi_motion:
              new_table = table.copy()
              idx = 0
+```
+#### 7.2
+```diff
 @@ -110,6 +113,7 @@ class PosScheduleStage(object):
              for row in table.rows:
                  phi_dist = table.get_move(idx, pc.P)
@@ -268,6 +294,9 @@ new mode 100644
                  if phi_dist == 0:
                      if verbose:
                          self.printfunc(f'no phi movement in old row {idx}, new row {l_idx}, skipping') # DEBUG
+```
+#### 7.3
+```diff
 @@ -143,9 +147,12 @@ class PosScheduleStage(object):
                          self.printfunc(f'original index = {idx}, new indices = {l_idx}, {l_idx+1}') # DEBUG
                      new_table.set_move(l_idx, pc.P, first_move)
@@ -285,6 +314,7 @@ new mode 100644
 
 ### ups/plate_control.table
 
+#### 8.1
 ```diff
 @@ -4,6 +4,9 @@ setupOptional(fp_settings)
  #setupOptional(PositionerIndexTable --keep)
@@ -296,4 +326,20 @@ new mode 100644
  pathPrepend(PATH, ${PRODUCT_DIR}/bin)
  pathPrepend(PYTHONPATH, ${PRODUCT_DIR}/petal)
  pathPrepend(PYTHONPATH, ${PRODUCT_DIR}/pecs)
+```
+
+### pecs/move_to_ranges.py
+
+#### 9.1
+```diff
+old mode 100755
+new mode 100644
+```
+
+### pecs/set_calibrations_example_scale_factors.csv
+
+#### 10.1
+```diff
+old mode 100755
+new mode 100644
 ```
