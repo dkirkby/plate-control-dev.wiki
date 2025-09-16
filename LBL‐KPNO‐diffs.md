@@ -1,12 +1,10 @@
 # Diffs between the lbl and kpnopetalv2 branches
 
-Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-2025.
+Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-2025. In the diff excerpts below, the lbl branch is red and the kpnopetalv2 branch is green.
+
+### pecs/fp_setup.py
 
 ```diff
-diff --git a/pecs/fp_setup.py b/pecs/fp_setup.py
-index ea45a18c..dc92a037 100755
---- a/pecs/fp_setup.py
-+++ b/pecs/fp_setup.py
 @@ -14,16 +14,11 @@ from DOSlib.util import obs_day
  from DOSlib.join_instance import join_instance
  from argparse import ArgumentParser
@@ -64,10 +62,11 @@ index ea45a18c..dc92a037 100755
      try:
          logger.info('FP_SETUP: Re-disabling initially disabled positioners for safety...')
          ret = cs.ptlm.disable_positioners(ids=initial_disabled, comment='FP_SETUP - crashed in execution, resetting disabled devices')
-diff --git a/pecs/get_calibrations.py b/pecs/get_calibrations.py
-index d9476016..0a33fed4 100755
---- a/pecs/get_calibrations.py
-+++ b/pecs/get_calibrations.py
+```
+
+### pecs/get_calibrations.py
+
+```diff
 @@ -199,6 +199,15 @@ if online:
      import signal
      # First check for Pyro Name Server
@@ -84,13 +83,18 @@ index d9476016..0a33fed4 100755
      try:
          Pyro4.locateNS()
          logger.info('found name server')
-diff --git a/pecs/move_to_ranges.py b/pecs/move_to_ranges.py
+```
+
+### pecs/move_to_ranges.py
+
+```diff
 old mode 100755
 new mode 100644
-diff --git a/pecs/pecs.py b/pecs/pecs.py
-index a581a4c6..756c2f1a 100755
---- a/pecs/pecs.py
-+++ b/pecs/pecs.py
+```
+
+### pecs/pecs.py
+
+```diff
 @@ -61,7 +61,7 @@ class PECS:
          self.logger = logger
          self.input = inputfunc
@@ -111,10 +115,11 @@ index a581a4c6..756c2f1a 100755
                  self.countdown_sec(wait_time, break_condition=exit_cond) #wait a minute for data transfer/break early if file exists
                  self.print('FVC data associated with exposure ID '
                             f'{self.exp.id} collected to: {destination}')
-diff --git a/pecs/set_calibrations.py b/pecs/set_calibrations.py
-index dbc6fdd9..bd5e4493 100755
---- a/pecs/set_calibrations.py
-+++ b/pecs/set_calibrations.py
+```
+
+### pecs/set_calibrations.py
+
+```diff
 @@ -22,7 +22,7 @@ fit_err_keys = {'FIT_ERROR_STATIC', 'FIT_ERROR_DYNAMIC', 'FIT_ERROR',
                  'NUM_OUTLIERS_EXCLUDED_STATIC', 'NUM_OUTLIERS_EXCLUDED_DYNAMIC'}
  commit_prefix = 'COMMIT_'
@@ -162,13 +167,18 @@ index dbc6fdd9..bd5e4493 100755
      assert2(data_type_ok, f'{key} data type must be numeric or boolean')
      commit_requested = table[commit_key]
      def assert_ok(is_valid_array, err_desc):
-diff --git a/pecs/set_calibrations_example_scale_factors.csv b/pecs/set_calibrations_example_scale_factors.csv
+```
+
+### pecs/set_calibrations_example_scale_factors.csv
+
+```diff
 old mode 100755
 new mode 100644
-diff --git a/petal/petal.py b/petal/petal.py
-index 180049e7..0b97d6ff 100644
---- a/petal/petal.py
-+++ b/petal/petal.py
+```
+
+### petal/petal.py
+
+```diff
 @@ -263,12 +263,13 @@ class Petal(object):
  
          self.petal_debug = {'linphi_verbose': 1,            # Set 'linphi_verbose' to 2 for more verbose linphi related output
@@ -184,10 +194,11 @@ index 180049e7..0b97d6ff 100644
          if self.simulator_on:
              return version+'-Sim'
          else:
-diff --git a/petal/posmovetable.py b/petal/posmovetable.py
-index 1e275869..f8e5722d 100644
---- a/petal/posmovetable.py
-+++ b/petal/posmovetable.py
+```
+
+### petal/posmovetable.py
+
+```diff
 @@ -310,6 +310,18 @@ class PosMoveTable(object):
              return None
          return self.rows[rowidx].data[dist_label[axisid]]
@@ -234,10 +245,11 @@ index 1e275869..f8e5722d 100644
      # row manipulations
      def insert_new_row(self, index):
          newrow = PosMoveRow()
-diff --git a/petal/posschedulestage.py b/petal/posschedulestage.py
-index a9ce5e22..6cd36774 100644
---- a/petal/posschedulestage.py
-+++ b/petal/posschedulestage.py
+```
+
+### petal/posschedulestage.py
+
+```diff
 @@ -101,6 +101,9 @@ class PosScheduleStage(object):
  #       last_motor_direction is always > 0
  #       last_motor_direction = table.posmodel.linphi_params['LAST_P_DIR']
@@ -269,10 +281,11 @@ index a9ce5e22..6cd36774 100644
  # Second move is always >0, so LAST_P_DIR is always 1, never -1
  #                   table.posmodel.linphi_params['LAST_P_DIR'] = 1 if second_move > 0 else -1  # store new direction
                      idx += 1
-diff --git a/ups/plate_control.table b/ups/plate_control.table
-index 405dc48c..6bcb3694 100644
---- a/ups/plate_control.table
-+++ b/ups/plate_control.table
+```
+
+### ups/plate_control.table
+
+```diff
 @@ -4,6 +4,9 @@ setupOptional(fp_settings)
  #setupOptional(PositionerIndexTable --keep)
  setupOptional(PosMoveDB)
