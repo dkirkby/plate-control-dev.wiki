@@ -78,7 +78,7 @@ Use red line
 ```
 #### 1.5
 
-Use green line (typo fix)
+Use red line (typo fix)
 
 ```diff
 @@ -205,7 +200,7 @@ except (Exception, KeyboardInterrupt) as e:
