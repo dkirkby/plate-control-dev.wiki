@@ -1,3 +1,7 @@
+# Diffs between the lbl and kpnopetalv2 branches
+
+Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-2025.
+
 ```diff
 diff --git a/pecs/fp_setup.py b/pecs/fp_setup.py
 index ea45a18c..dc92a037 100755
