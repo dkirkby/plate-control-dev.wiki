@@ -5,6 +5,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 ### pecs/fp_setup.py
 
 #### 1.1
+
+Keep red lines
+
 ```diff
 @@ -14,16 +14,11 @@ from DOSlib.util import obs_day
  from DOSlib.join_instance import join_instance
@@ -25,6 +28,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
  os.environ['PYRO_NS_PORT'] = ''
 ```
 #### 1.2
+
+use INFO log level
+
 ```diff
 @@ -44,7 +39,8 @@ log_timestamp = pc.filename_timestamp_str()
  log_name = 'FP_setup_' + log_timestamp + '.log'
@@ -38,6 +44,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
  simple_logger.input2(f'Alert: you are about to run the focalplane setup script to recover positioners or prepare the focalplane. This takes *up to half an hour* to execute. Hit enter to continue. ')
 ```
 #### 1.3
+
+Use 120s timeout everyday
+
 ```diff
 @@ -53,9 +49,8 @@ cs = PECS(interactive=False, test_name=f'FP_setup', logger=logger, inputfunc=sim
  cs.ptlm.record_script_usage(script='fp_setup', alarm_id=1801, message='FP_SETUP starting...')
@@ -53,6 +62,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
  import importlib
 ```
 #### 1.4
+
+Use red line
+
 ```diff
 @@ -153,7 +148,7 @@ try:
  
@@ -65,6 +77,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
      if ambig:
 ```
 #### 1.5
+
+Use green line (typo fix)
+
 ```diff
 @@ -205,7 +200,7 @@ except (Exception, KeyboardInterrupt) as e:
      err = e
@@ -80,6 +95,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 ### pecs/get_calibrations.py
 
 #### 2.1
+
+Keep green lines (?)
+
 ```diff
 @@ -199,6 +199,15 @@ if online:
      import signal
@@ -102,6 +120,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 ### pecs/pecs.py
 
 #### 3.1
+
+Use 120s (green)
+
 ```diff
 @@ -61,7 +61,7 @@ class PECS:
          self.logger = logger
@@ -114,6 +135,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
          pecs_local = ConfigObj(PECS_CONFIG_FILE, unrepr=True, encoding='utf-8')
 ```
 #### 3.2
+
+Use red lines since they should be equiv to green lines at KPNO
+
 ```diff
 @@ -589,8 +589,8 @@ class PECS:
              self.print(f'FVCCollector.collect returned code: {retcode}')
@@ -131,6 +155,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 ### pecs/set_calibrations.py
 
 #### 4.1
+
+Keep green line
+
 ```diff
 @@ -22,7 +22,7 @@ fit_err_keys = {'FIT_ERROR_STATIC', 'FIT_ERROR_DYNAMIC', 'FIT_ERROR',
                  'NUM_OUTLIERS_EXCLUDED_STATIC', 'NUM_OUTLIERS_EXCLUDED_DYNAMIC'}
@@ -143,6 +170,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
                    'KEEPOUT_EXPANSION_THETA_RADIAL', 'KEEPOUT_EXPANSION_PHI_RADIAL',
 ```
 #### 4.2
+
+Keep red lines (?)
+
 ```diff
 @@ -53,7 +53,6 @@ doc += f' intended to be saved to the online db. {format_info}'
  parser = argparse.ArgumentParser(description=doc)
@@ -154,6 +184,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
  # read input data
 ```
 #### 4.3
+
+Keep red lines (?)
+
 ```diff
 @@ -97,8 +96,6 @@ for key in float_keys & set(table.columns):
      table[key] = [float(x) if x not in truefalse else truefalse[x] for x in table[key]]
@@ -166,6 +199,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
      remapped_key = dbkey_for_key(key)
 ```
 #### 4.4
+
+Keep red lines (?)
+
 ```diff
 @@ -108,8 +105,6 @@ for key in set(table.columns):  # set op provides a copy
          table.rename_column(key, dbkey_for_key(key))
@@ -178,6 +214,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
  assert2(len(no_commit_key) == 0, f'Input table params {no_commit_key} lack {commit_prefix}-prefixed fields. {format_info}')
 ```
 #### 4.5
+
+Keep green lines (only whitespace is different)
+
 ```diff
 @@ -122,9 +117,9 @@ requested_posids = set()
  for key in keys:
@@ -196,6 +235,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 ### petal/petal.py
 
 #### 5.1
+
+Let's start a new version naming scheme with a matching tag.
+
 ```diff
 @@ -263,12 +263,13 @@ class Petal(object):
  
@@ -217,6 +259,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 ### petal/posmovetable.py
 
 #### 6.1
+
+Add green lines
+
 ```diff
 @@ -310,6 +310,18 @@ class PosMoveTable(object):
              return None
@@ -239,6 +284,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
          """Put or update a move distance into the table.
 ```
 #### 6.2
+
+Add green lines
+
 ```diff
 @@ -396,6 +408,26 @@ class PosMoveTable(object):
              if not has_motion and not has_prepause and not has_postpause:
@@ -272,6 +320,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 ### petal/posschedulestage.py
 
 #### 7.1
+
+Add green lines (?)
+
 ```diff
 @@ -101,6 +101,9 @@ class PosScheduleStage(object):
  #       last_motor_direction is always > 0
@@ -285,6 +336,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
              idx = 0
 ```
 #### 7.2
+
+Add green lines
+
 ```diff
 @@ -110,6 +113,7 @@ class PosScheduleStage(object):
              for row in table.rows:
@@ -296,6 +350,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
                          self.printfunc(f'no phi movement in old row {idx}, new row {l_idx}, skipping') # DEBUG
 ```
 #### 7.3
+
+Add green lines
+
 ```diff
 @@ -143,9 +147,12 @@ class PosScheduleStage(object):
                          self.printfunc(f'original index = {idx}, new indices = {l_idx}, {l_idx+1}') # DEBUG
@@ -314,6 +371,8 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 
 ### ups/plate_control.table
 
+Add green lines (?)
+
 #### 8.1
 ```diff
 @@ -4,6 +4,9 @@ setupOptional(fp_settings)
@@ -331,6 +390,9 @@ Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-
 ### pecs/move_to_ranges.py
 
 #### 9.1
+
+Use new mode (clears exec bit)
+
 ```diff
 old mode 100755
 new mode 100644
@@ -339,6 +401,9 @@ new mode 100644
 ### pecs/set_calibrations_example_scale_factors.csv
 
 #### 10.1
+
+Use new mode (clears exec bit)
+
 ```diff
 old mode 100755
 new mode 100644
