@@ -215,7 +215,7 @@ Keep red lines (?)
 ```
 #### 4.5
 
-Keep green lines (only whitespace is different)
+Keep red lines (only whitespace is different)
 
 ```diff
 @@ -122,9 +117,9 @@ requested_posids = set()
