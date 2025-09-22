@@ -1,6 +1,9 @@
 # Diffs between the lbl and kpnopetalv2 branches
 
-Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-2025. In the diff excerpts below, the lbl branch is red and the kpnopetalv2 branch is green.
+Based on the current versions of plate-control run at LBL and KPNO as of 15-Sep-2025. In the diff excerpts below, the lbl branch is red and the kpnopetalv2 branch is green. The output below was produced using:
+```
+git diff lbl..kpnopetalv2
+```
 
 ### pecs/fp_setup.py
 
