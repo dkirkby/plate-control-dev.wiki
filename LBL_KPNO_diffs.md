@@ -391,7 +391,7 @@ Add green lines (?)
 
 #### 9.1
 
-Use new mode (clears exec bit)
+Use old mode, i.e. keep exec bit since all other pecs python files have it set
 
 ```diff
 old mode 100755
@@ -402,7 +402,7 @@ new mode 100644
 
 #### 10.1
 
-Use new mode (clears exec bit)
+Use new mode, i.e. clear exec bit since this is a CSV file
 
 ```diff
 old mode 100755
