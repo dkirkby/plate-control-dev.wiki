@@ -6,7 +6,7 @@ The merged branches will have the version string "PETAL_v2.10". This first relea
 
 The github release associated with RC1 is [here](https://github.com/dkirkby/plate-control-dev/releases/tag/PETAL_v2.10rc1).
 
-## RC1 Installation Instructions
+## RC1 Test Deployment
 
 Login to NERSC where there is an SVN mirror of the DESI online code. Navigate to a working directory.
 
